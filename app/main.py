@@ -37,27 +37,28 @@ except json.JSONDecodeError:
 lego_dir = Path(lego_params['LEGO_VOLUME']) / "lego"
 lego_dir.mkdir(exist_ok=True)
 
+post_renewal_hook_path = "./app/post-renewal-hook.sh"
+
 lego_command = [
-        "./lego", "--server", lego_params['api_endpoint'], "--path", lego_dir, "--accept-tos",
+        "./lego", "run", "--server", lego_params['api_endpoint'], "--path", lego_dir, "--accept-tos",
         f"--key-type={lego_params['KEY_TYPE']}", *lego_params['DOMAIN_LEGO_ARGS'], "--email", lego_params['EMAIL_ADDRESS'],
-        "--pem", "--dns", lego_params['PROVIDER'], "--dns-timeout", lego_params['DNS_TIMEOUT']
+        "--pem", "--dns", lego_params['PROVIDER'], "--dns-timeout", lego_params['DNS_TIMEOUT'], f"--deploy-hook={post_renewal_hook_path}"
 ]
 
-post_renewal_hook_path = "./app/post-renewal-hook.sh"
 
 # If these parameters change, lego needs to run again
 if current_env_vars['lego_params'] != previous_env_vars.get('lego_params', None):
     logging.info("Changes in env variables, running lego in 'run' mode")
 
     run_command_abort_on_failure(
-        Command("Run LEGO", [*lego_command, "run", f"--run-hook={post_renewal_hook_path}"])
+        Command("Run LEGO", lego_command)
     )
 
 else:
     logging.info("No changes in env variables, running lego in 'renew' mode")
 
     run_command_abort_on_failure(
-        Command("Renew LEGO", [*lego_command, "renew", f"--renew-hook={post_renewal_hook_path}"])
+        Command("Renew LEGO", lego_command)
     )
 
     # If the certificate needed to be renewed just when the cert_owners variable changed,
