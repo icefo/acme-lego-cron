@@ -42,7 +42,8 @@ post_renewal_hook_path = "./app/post-renewal-hook.sh"
 lego_command = [
         "./lego", "run", "--server", lego_params['api_endpoint'], "--path", lego_dir, "--accept-tos",
         f"--key-type={lego_params['KEY_TYPE']}", *lego_params['DOMAIN_LEGO_ARGS'], "--email", lego_params['EMAIL_ADDRESS'],
-        "--pem", "--dns", lego_params['PROVIDER'], "--dns.timeout", lego_params['DNS_TIMEOUT'], f"--deploy-hook={post_renewal_hook_path}"
+        "--pem", "--dns", lego_params['PROVIDER'], "--dns.timeout", lego_params['DNS_TIMEOUT'], "--ari-disable",
+        f"--deploy-hook={post_renewal_hook_path}"
 ]
 
 
