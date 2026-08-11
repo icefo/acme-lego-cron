@@ -7,8 +7,9 @@ chmod 555 "$CERTS_VOLUME"
 # If a new cert is available (called from lego after renewal) copy new certs so that next bloc can use them
 if [[ -v LEGO_CERT_KEY_PATH && -v LEGO_CERT_PATH ]]; then
   echo "Got new certificate"
+  CERT_PEM_PATH="${LEGO_CERT_PATH%.crt}.pem"
   cp "$LEGO_CERT_KEY_PATH" "${CERTS_VOLUME}/cert.key"
-  cp "$LEGO_CERT_PATH" "${CERTS_VOLUME}/cert.crt"
+  cp "$CERT_PEM_PATH" "${CERTS_VOLUME}/cert.crt"
 fi;
 
 # Is used to create the required chowned certs, either on container restart or after cert renewal
