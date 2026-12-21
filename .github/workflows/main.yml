@@ -25,11 +25,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Fetch lego release version
+      - name: Set lego version
         id: lego_ver
-        run: |
-          echo "version=$(curl -sL https://api.github.com/repos/go-acme/lego/releases/latest | jq -r '.tag_name')" >> "$GITHUB_OUTPUT"
-
+        run: echo "version=v5.3.1" >> "$GITHUB_OUTPUT"
+     
       - name: Build and push
         id: build_push
         uses: docker/build-push-action@v6
