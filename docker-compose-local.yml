@@ -10,7 +10,7 @@ services:
     build:
       context: .
       args:
-        VERSION: v4.24.0
+        VERSION: v5.3.1
     # If you change this, also update the Docker maintenance container -> ssl_renewed_restart/main.py script
     container_name: "acme-lego-cron"
     environment:
